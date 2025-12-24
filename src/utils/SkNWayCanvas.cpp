@@ -7,8 +7,10 @@
 
 #include "include/utils/SkNWayCanvas.h"
 
+#include "include/core/SkBlender.h"
 #include "include/core/SkCanvas.h"
 #include "include/core/SkColor.h"
+#include "include/core/SkMesh.h"
 #include "include/core/SkMatrix.h"
 #include "include/core/SkPoint.h"
 #include "include/core/SkRect.h"
@@ -359,6 +361,13 @@ void SkNWayCanvas::onDrawVerticesObject(const SkVertices* vertices,
     Iter iter(fList);
     while (iter.next()) {
         iter->drawVertices(vertices, bmode, paint);
+    }
+}
+
+void SkNWayCanvas::onDrawMesh(const SkMesh& mesh, sk_sp<SkBlender> blender, const SkPaint& paint) {
+    Iter iter(fList);
+    while (iter.next()) {
+        iter->drawMesh(mesh, blender, paint);
     }
 }
 
